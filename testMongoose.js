@@ -8,5 +8,5 @@ schema.methods.knowledge = function(){
 
 const rune = mongoose.model('rune', schema);
 
-const new_style = new rune({ name: 'Ð¨Ñ‚Ð¾Ñ€Ð¼Ð¾Ð²Ð¾Ð¹', nick: 'storm' });
+const new_style = new rune({ name: 'Øòîðìîâîé', nick: 'storm' });
 new_style.save().then(() => new_style.knowledge());

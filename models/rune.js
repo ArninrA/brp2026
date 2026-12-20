@@ -3,7 +3,7 @@ var Schema = mongoose.Schema
 
 
 
-var catSchema = new Schema({
+var runeSchema = new Schema({
 title: String,
 nick: {
 type: String,
@@ -17,4 +17,4 @@ type:Date,
 default:Date.now
 }
 })
-module.exports.rune = mongoose.model("rune", catSchema)
+module.exports.rune = mongoose.model("rune", runeSchema)
