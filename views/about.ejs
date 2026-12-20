@@ -1,0 +1,59 @@
+﻿<% layout('./layout/page.ejs') %>
+
+<section class="brp-section">
+    <h1 class="brp-section-title">О проекте</h1>
+    <p class="brp-text">
+        <strong>BoardRhythmPlay</strong> — это инструмент для принудительного вхождения в поток.
+        Пока ты печатаешь или играешь, играет музыка, и чем быстрее нажатия, тем она громче.
+        Перестал нажимать — музыка затихает и останавливается.
+    </p>
+    <p class="brp-text">
+        Скрипт написан на AutoHotkey v2 с помощью ИИ (Claude, DeepSeek). Исходный код открыт.
+    </p>
+</section>
+
+<section class="brp-section">
+    <h2 class="brp-section-title">Существующие индикаторы</h2>
+    <div class="brp-cards">
+        <% if(typeof nav == 'object' && nav){ nav.forEach(function(item){ %>
+        <a class="brp-card" href="/runes/<%= item.nick %>">
+            <img src="<%= item.avatar %>" alt="<%= item.title %>" class="brp-card-img" />
+            <h3 class="brp-card-title"><%= item.title %></h3>
+            <span class="brp-card-cta">Открыть →</span>
+        </a>
+        <% })} %>
+    </div>
+</section>
+
+<section class="brp-section">
+    <h2 class="brp-section-title">Планы на развитие</h2>
+    <ol class="brp-plans">
+        <li>Расширение количества стилей для индикаторов</li>
+        <li>Создание функционала настраиваемого плейлиста</li>
+        <li>Создание анализатора звука для «сложного режима»</li>
+        <li>Создание «сложного режима»</li>
+        <li>Создание интерфейса для пользовательских настроек</li>
+    </ol>
+</section>
+
+<section class="brp-section">
+    <h2 class="brp-section-title">Контакты разработчика</h2>
+    <div class="brp-contacts">
+        <div class="brp-contact">
+            <span class="brp-contact-label">Ник</span>
+            <span class="brp-contact-value">ArninrA</span>
+        </div>
+        <div class="brp-contact">
+            <span class="brp-contact-label">GitHub</span>
+            <a class="brp-contact-value" href="https://github.com/ArninrA" target="_blank">github.com/ArninrA</a>
+        </div>
+        <div class="brp-contact">
+            <span class="brp-contact-label">Почта</span>
+            <a class="brp-contact-value" href="mailto:filonich.roman.i.1.25@gmail.com">filonich.roman.i.1.25@gmail.com</a>
+        </div>
+        <div class="brp-contact">
+            <span class="brp-contact-label">Почта (альт.)</span>
+            <a class="brp-contact-value" href="mailto:arnodatavro@mail.ru">arnodatavro@mail.ru</a>
+        </div>
+    </div>
+</section>

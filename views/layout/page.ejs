@@ -2,52 +2,101 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
-<body>
+<body data-theme="<%= typeof theme !== 'undefined' ? theme : 'home' %>">
 
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="/">BoardRhythmPlay</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <% if(typeof nav == 'object' && nav){
-                        nav.forEach(function(item){
-                    %>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/runes/<%= item.nick %>"><%= item.title %></a>
-                    </li>
-                    <%
-                        })}
-                    %>
-                </ul>
+<% if (theme === 'about') { %>
+<div class="brp-petals" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+<% } else { %>
+<svg class="brp-wires" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+        <filter id="wire-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
 
-                <ul class="nav navbar-nav navbar-right">
-                    <% if(user) { %>
-                        <form action="/logout" method="post">
-                            <li class="nav-item">
-                                <button type="submit" class="nav-link">Выйти</button>
-                            </li>
-                        </form>
-                    <% } else { %>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/logreg">Войти</a>
-                        </li>
-                    <% } %>
-                </ul>
-            </div>
+    <g class="wire-group wire-group-a" filter="url(#wire-glow)">
+        <path d="M-100,120 C 300,180 500,60 850,220 S 1400,60 2020,280"/>
+        <path d="M-100,940 C 350,900 700,1050 1100,880 S 1600,980 2020,820"/>
+        <path d="M-100,540 C 400,560 700,420 1050,600 S 1550,480 2020,600"/>
+        <path d="M-100,780 C 260,700 620,820 980,720 S 1520,760 2020,660"/>
+    </g>
+    <g class="wire-group wire-group-b" filter="url(#wire-glow)">
+        <path d="M-100,320 C 320,400 560,220 920,380 S 1450,240 2020,420"/>
+        <path d="M-100,660 C 300,720 660,560 1000,720 S 1550,600 2020,780"/>
+        <path d="M-100,180 C 380,240 640,120 1000,260 S 1560,160 2020,320"/>
+    </g>
+    <g class="wire-nodes" filter="url(#wire-glow)">
+        <circle cx="850" cy="220" r="4"/>
+        <circle cx="1050" cy="600" r="4"/>
+        <circle cx="920" cy="380" r="4"/>
+        <circle cx="1000" cy="720" r="4"/>
+        <circle cx="2020" cy="280" r="4"/>
+        <circle cx="2020" cy="600" r="4"/>
+    </g>
+</svg>
+<% } %>
+
+<nav class="brp-nav">
+    <div class="brp-nav-inner">
+        <a class="brp-brand" href="/">
+            <img src="/images/icon.png" alt="BoardRhythmPlay" class="brp-brand-logo" />
+            <span class="brp-brand-text">Board<span class="brp-brand-accent">Rhythm</span>Play</span>
+        </a>
+        <button class="brp-burger" type="button" data-bs-toggle="collapse" data-bs-target="#brpNavCollapse" aria-controls="brpNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="collapse brp-nav-collapse" id="brpNavCollapse">
+            <ul class="brp-nav-links">
+                <li class="brp-nav-title">Индикаторы</li>
+                <% if(typeof nav == 'object' && nav){ nav.forEach(function(item){ %>
+                <li><a class="brp-nav-link" href="/runes/<%= item.nick %>"><%= item.title %></a></li>
+                <% })} %>
+            </ul>
+            <ul class="brp-nav-links brp-nav-right">
+                <li><a class="brp-nav-link" href="/about">О проекте</a></li>
+                <% if(user) { %>
+                <li>
+                    <form action="/logout" method="post" class="brp-logout-form">
+                        <button type="submit" class="brp-nav-link brp-nav-btn">Выйти</button>
+                    </form>
+                </li>
+                <% } else { %>
+                <li><a class="brp-nav-link" href="/logreg">Войти</a></li>
+                <% } %>
+            </ul>
         </div>
-    </nav>
-
-    <div class="container mt-4">
-        <%- body %>
     </div>
+</nav>
 
-    <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<main class="brp-main">
+    <%- body %>
+</main>
+
+<footer class="brp-footer">
+    <div class="brp-footer-inner">
+        <span>© 2026 BoardRhythmPlay</span>
+        <span class="brp-footer-sep">•</span>
+        <span>by ArninrA</span>
+    </div>
+</footer>
+
+<script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

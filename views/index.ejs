@@ -1,14 +1,95 @@
 ﻿<% layout('./layout/page.ejs') %>
 
+<section class="brp-hero">
+    <div class="brp-hero-bg"></div>
+    <div class="brp-hero-glow"></div>
+    <div class="brp-hero-content">
+        <img src="/images/icon.png" alt="BoardRhythmPlay" class="brp-hero-logo" />
+        <h1 class="brp-hero-title">Board<span class="brp-brand-accent">Rhythm</span>Play</h1>
+        <p class="brp-hero-subtitle">Инструмент для принудительного вхождения в поток</p>
+        <% if(user) { %>
+            <p class="brp-hero-greet">Привет, <strong><%= user.username %></strong></p>
+        <% } %>
+    </div>
+</section>
 
-<% if(user) {%>
-   <h1>Привет <%= user.username %></h1>
-<% }else{ %>
-   <h1>Привет незалогиненный пользователь</h1>
-<% } %>
+<section class="brp-section">
+    <h2 class="brp-section-title">Что это такое?</h2>
+    <p class="brp-text">
+        Пока ты печатаешь или играешь, играет музыка, и чем быстрее нажатия, тем она громче.
+        Перестал нажимать — музыка затихает и останавливается. Это помогает удерживать ритм
+        и концентрироваться на задаче.
+    </p>
+    <div class="brp-stats">
+        <div class="brp-stat">
+            <span class="brp-stat-value"><%= counter %></span>
+            <span class="brp-stat-label">посещений в сессии</span>
+        </div>
+    </div>
+</section>
 
+<section class="brp-section">
+    <h2 class="brp-section-title">Как это выглядит</h2>
+    <div class="brp-screens-grid">
+        <div class="brp-screen">
+            <img src="/images/template.png" alt="Пример индикатора в процессе игры" />
+            <div class="brp-screen-caption">Пример индикатора в процессе игры</div>
+        </div>
+    </div>
+</section>
 
-<h1><%= title %></h1>
-<p>Welcome to <%= title %></p>
-<p>Счетчик: <%= counter %></p>
- 
+<section class="brp-section">
+    <h2 class="brp-section-title">Индикаторы ритма</h2>
+    <div class="brp-cards">
+        <% if(typeof nav == 'object' && nav){ nav.forEach(function(item){ %>
+        <a class="brp-card" href="/runes/<%= item.nick %>">
+            <img src="<%= item.avatar %>" alt="<%= item.title %>" class="brp-card-img" />
+            <h3 class="brp-card-title"><%= item.title %></h3>
+            <span class="brp-card-cta">Открыть →</span>
+        </a>
+        <% })} %>
+    </div>
+</section>
+
+<section class="brp-section">
+    <h2 class="brp-section-title">Установка</h2>
+    <div class="brp-install">
+        <div class="brp-install-block">
+            <h3 class="brp-install-title">Требования</h3>
+            <p>Windows 10/11 (звук идёт через Windows Media Player).</p>
+        </div>
+        <div class="brp-install-block">
+            <h3 class="brp-install-title">Шаги установки</h3>
+            <ol class="brp-install-list">
+                <li>Скачай архив с репозиторием (<a href="https://github.com/ArninrA" target="_blank">Code → Download ZIP</a>) и распакуй.</li>
+                <li>Положи свои <code>.mp3</code>-файлы в папку рядом с <code>BoardRhitmPlay.exe</code>.</li>
+                <li>Запусти <code>BoardRhitmPlay.exe</code>.</li>
+            </ol>
+        </div>
+        <div class="brp-install-note">
+            <p><strong>Про антивирус:</strong> антивирус может реагировать на .exe, скомпилированный из AutoHotkey — это обычное дело. Если не хочешь запускать .exe, установи <a href="https://www.autohotkey.com/v2/" target="_blank">AutoHotkey v2</a> и запусти <code>.ahk</code>-файл напрямую.</p>
+        </div>
+    </div>
+</section>
+
+<section class="brp-section">
+    <h2 class="brp-section-title">Контакты разработчика</h2>
+    <div class="brp-contacts">
+        <div class="brp-contact">
+            <span class="brp-contact-label">Ник</span>
+            <span class="brp-contact-value">ArninrA</span>
+        </div>
+        <div class="brp-contact">
+            <span class="brp-contact-label">GitHub</span>
+            <a class="brp-contact-value" href="https://github.com/ArninrA" target="_blank">github.com/ArninrA</a>
+        </div>
+        <div class="brp-contact">
+            <span class="brp-contact-label">Почта</span>
+            <a class="brp-contact-value" href="mailto:filonich.roman.i.1.25@gmail.com">filonich.roman.i.1.25@gmail.com</a>
+        </div>
+        <div class="brp-contact">
+            <span class="brp-contact-label">Почта (альт.)</span>
+            <a class="brp-contact-value" href="mailto:arnodatavro@mail.ru">arnodatavro@mail.ru</a>
+        </div>
+    </div>
+</section>

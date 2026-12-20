@@ -1,5 +1,35 @@
 ﻿<% layout('./layout/page.ejs') %>
 
-<h1><%= title %></h1>
-<img src="<%= picture %>" alt="" class="img-fluid mb-3" style="max-width: 400px;" />
-<h4>Что такое BoardRhythmPlay? <%= desc %></h4>
+<section class="brp-indicator">
+    <div class="brp-indicator-glow"></div>
+    <div class="brp-indicator-header">
+        <h1 class="brp-indicator-title"><%= title %></h1>
+    </div>
+    <div class="brp-indicator-body">
+        <div class="brp-indicator-visual">
+            <img src="<%= picture %>" alt="<%= title %>" class="brp-indicator-img" />
+            <div class="brp-indicator-frame"></div>
+        </div>
+        <div class="brp-indicator-info">
+            <h2 class="brp-indicator-subtitle">Описание индикатора</h2>
+            <p class="brp-indicator-desc"><%= desc %></p>
+            <a class="brp-indicator-back" href="/">← На главную</a>
+        </div>
+    </div>
+</section>
+
+<% if (theme === 'frozen' || theme === 'melted') { %>
+<section class="brp-section brp-indicator-screens">
+    <h2 class="brp-section-title">Стадии индикатора</h2>
+    <div class="brp-screens-grid">
+        <div class="brp-screen">
+            <% if (theme === 'frozen') { %>
+                <img src="/images/frosted2.png" alt="Стадии индикатора Лёд" />
+            <% } else { %>
+                <img src="/images/melted2.png" alt="Стадии индикатора Пламя" />
+            <% } %>
+            <div class="brp-screen-caption">Все стадии индикатора</div>
+        </div>
+    </div>
+</section>
+<% } %>

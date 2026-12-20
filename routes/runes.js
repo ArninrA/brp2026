@@ -3,7 +3,6 @@ var router = express.Router();
 var Rune = require('../models/rune').Rune;
 var checkAuth = require("../middlewares/checkAuth.js");
 
-
 router.get('/', function (req, res, next) {
     res.send('Новый маршрутизатор, для маршрутов, начинающихся с runes');
 });
@@ -16,7 +15,8 @@ router.get("/:nick", checkAuth, async function (req, res, next) {
     res.render('brp', {
         title: rune.title,
         picture: rune.avatar,
-        desc: rune.desc
+        desc: rune.desc,
+        theme: rune.nick
     })
 });
 
