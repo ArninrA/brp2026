@@ -6,12 +6,16 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var indexRunes = require('./routes/runes');
+
 
 var mongoose = require('mongoose')
 mongoose.connect('mongodb://localhost/brp2026')
 var app = express();
 
 // view engine setup
+app.use('/runes', indexRunes);
+
 app.engine('ejs', require('ejs-locals'));
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
