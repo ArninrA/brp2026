@@ -17,4 +17,4 @@ type:Date,
 default:Date.now
 }
 })
-module.exports.rune = mongoose.model("rune", runeSchema)
+module.exports.Rune = mongoose.model("Rune", runeSchema)

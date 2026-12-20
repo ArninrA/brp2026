@@ -1,12 +1,23 @@
 var express = require('express');
 var router = express.Router();
+var Rune = require('../models/rune').Rune;
+
 
 router.get('/', function (req, res, next) {
     res.send('Новый маршрутизатор, для маршрутов, начинающихся с runes');
 });
 
-module.exports = router;
-
-router.get("/:nick", function (req, res, next) {
-    res.send(req.params.nick);
+router.get("/:nick", async function (req, res, next) {
+    var runes = await Rune.find({ nick: req.params.nick });
+    console.log(runes)
+    if (!runes.length) return next(new Error("Стиль не существует"))
+    var rune = runes[0];
+    res.render('brp', {
+        title: rune.title,
+        picture: rune.avatar,
+        desc: rune.desc
+    })
 });
+
+
+module.exports = router;

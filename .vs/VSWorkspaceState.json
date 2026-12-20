@@ -2,8 +2,9 @@
   "ExpandedNodes": [
     "",
     "\\models",
-    "\\routes"
+    "\\routes",
+    "\\views",
+    "\\views\\layout"
   ],
-  "SelectedNode": "\\routes\\index.js",
   "PreviewInSolutionExplorer": false
 }
