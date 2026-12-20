@@ -8,10 +8,10 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var indexRunes = require('./routes/runes');
 
-
-var mongoose = require('mongoose')
-mongoose.connect('mongodb://localhost/brp2026')
+var mongoose = require('mongoose');
+mongoose.connect('mongodb://localhost/brp2026');
 var app = express();
+var session = require("express-session");
 
 // view engine setup
 app.use('/runes', indexRunes);
@@ -26,6 +26,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstrap/dist')));
+app.use(session({
+    secret: "ThreeCats",
+    cookie: { maxAge: 60 * 1000 },
+    proxy: true,
+    resave: true,
+    saveUninitialized: true
+}));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
